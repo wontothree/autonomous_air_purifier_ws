@@ -1,17 +1,17 @@
 version: '3.8'
 
 services:
-  autonomous_agent:
+  sim:
     build:
       context: .
       dockerfile: Dockerfile
     platform: linux/amd64
-    container_name: autonomous_agent_devcontainer
+    container_name: namuhx-a1-sim
     tty: true
     stdin_open: true
     ipc: host
     volumes:
-      - ..:/root/autonomous_agent_ws
+      - ..:/root/namuhx_a1_ws
     environment:
       - ROS_DOMAIN_ID=0
       - DISPLAY=novnc:0.0
@@ -24,7 +24,7 @@ services:
       - DISPLAY_WIDTH=1920
       - DISPLAY_HEIGHT=1080
     ports:
-      - "8080:8080" # 웹 브라우저 접속 포트
+      - "8080:8080" # web browser port
     networks:
       - ros_net
 

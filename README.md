@@ -1,6 +1,6 @@
 <div align="center">
 
-  # Autonomous Air Purifier
+  # Air Purifier Agent
   
   Indoor Autonomous Navigation of Mobile Robot with 2D LiDAR and Odometry
 
@@ -21,9 +21,9 @@ https://github.com/user-attachments/assets/5952e121-6102-4518-a836-806de1cbf719
 
 
 ```bash
-# ~/autonomous_agent_ws 
+# ~/namuhx_a1_ws 
 colcon build
-source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
 source install/setup.bash
 ```
 
@@ -41,33 +41,9 @@ ros2 launch self_drive_sim test_launch_map3.py
 
 ---
 
-## 🏗️ Technical Architecture
+## TO-DO
 
-### Architecture Diagram
-
-```mermaid
-mindmap
-  root(autonomous_agent_ws)
-    (monte_carlo_localizer)
-    (mppi_controller)
-    (go_to_goal_controller)
-    (local_costmap_generator)
-    (traveling_salesman_problem_task_planner)
-    (finite_state_machine)
-```
-
-### Project Structure
-
-    autonomous_agent_ws
-    └── src/self_drive_sim/self_drive_sim/agent/
-        ├── agent.py
-        ├── autonomous_navigation.py
-        ├── go_to_goal_controller.py
-        ├── local_costmap_generator.py
-        ├── monte_carlo_localization.py
-        ├── mppi.py
-        ├── map.py
-        └── reference_waypoints.py
+[] 
 
 ---
 

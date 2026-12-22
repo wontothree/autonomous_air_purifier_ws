@@ -1,8 +1,9 @@
 # Docker Base Image
-FROM osrf/ros:humble-desktop-full
+FROM osrf/ros:jazzy-desktop-full
 
 # Set environment
 ENV DEBIAN_FRONTEND=noninteractive
+ENV ROS_DISTRO=jazzy
 ENV ROS_DOMAIN_ID=0
 
 # noVNC
@@ -11,15 +12,15 @@ ENV LIBGL_ALWAYS_SOFTWARE=1
 ENV DISPLAY=:1
 
 # Create workspace
-RUN mkdir -p /root/autonomous_agent_ws/src
-WORKDIR /root/autonomous_agent_ws
+RUN mkdir -p /root/namuhx_a1_ws/src
+WORKDIR /root/namuhx_a1_ws
 
 # Update & install Gazebo ROS packages
 RUN apt-get update && \
     apt-get install -y \
-        ros-humble-gazebo-ros-pkgs \
-        ros-humble-joint-state-publisher && \
+        ros-jazzy-ros-gz \
+        ros-jazzy-joint-state-publisher && \
     rm -rf /var/lib/apt/lists/*
 
 # Source ROS setup
-RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc
+RUN echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc
