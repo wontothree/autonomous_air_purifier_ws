@@ -1,0 +1,75 @@
+{
+  "scope": "One full acceptance per revision, same host and domain, consecutive software-rendered runs. The resource window starts at the first observed waiting message of the last automatic mission and ends at complete.",
+  "platform": {
+    "os": "Ubuntu 24.04.5 LTS amd64",
+    "processor": "AMD Ryzen 7 9700X",
+    "ros": "Jazzy",
+    "nav2": "1.3.13",
+    "gazebo": "Harmonic",
+    "python": "3.12.3",
+    "renderer": "Xvfb, Mesa software",
+    "LP_NUM_THREADS": 4,
+    "target_rtf": 1.0,
+    "dashboard": true,
+    "browser_attached": false
+  },
+  "metrics": {
+    "rss": "median resident MiB sampled from /proc/<pid>/stat approximately every 0.5 wall seconds and at completion",
+    "cpu": "C++ a1_mission process user plus system time in seconds, cumulative difference across observations",
+    "controller_warnings_window": "Count of Control loop missed occurrences added to nav2.log within the window",
+    "controller_warnings_total": "Count in nav2.log from launch through automatic completion",
+    "localization_error_m": "Euclidean distance between estimated map XY and measured Gazebo world XY at the same named stop",
+    "dock_error_m": "Distance from final Gazebo XY to the dock target",
+    "rtf": "Change in mission simulated time divided by monotonic wall time in the resource window"
+  },
+  "before": {
+    "window_start_sim_s": 0.05,
+    "window_end_sim_s": 179.15,
+    "window_wall_s": 179.5243,
+    "real_time_factor": 0.99764,
+    "cpu_process_s": 3.9,
+    "cpu_ms_per_sim_s": 21.776,
+    "wall_cpu_pct_one_core": 2.172,
+    "median_rss_mib": 42.152,
+    "peak_sampled_rss_mib": 42.57,
+    "samples": 359,
+    "controller_warnings_window": 0,
+    "controller_warnings_total": 0,
+    "mission_sim_s": 179.15,
+    "dock_error_m": 0.0766421298158926,
+    "reported_obstacle_pairs": 0,
+    "contact_messages": 157555,
+    "localization_error_m": {
+      "kitchen": 0.142546,
+      "bedroom": 0.171655,
+      "dock": 0.079382
+    },
+    "stop_while_driving": true,
+    "manual_preemption": true
+  },
+  "after": {
+    "window_start_sim_s": 0.015,
+    "window_end_sim_s": 178.515,
+    "window_wall_s": 178.5007,
+    "real_time_factor": 1.0,
+    "cpu_process_s": 3.92,
+    "cpu_ms_per_sim_s": 21.961,
+    "wall_cpu_pct_one_core": 2.196,
+    "median_rss_mib": 41.949,
+    "peak_sampled_rss_mib": 42.352,
+    "samples": 357,
+    "controller_warnings_window": 0,
+    "controller_warnings_total": 0,
+    "mission_sim_s": 178.51500000000001,
+    "dock_error_m": 0.043528070133024864,
+    "reported_obstacle_pairs": 0,
+    "contact_messages": 156748,
+    "localization_error_m": {
+      "kitchen": 0.158464,
+      "bedroom": 0.166166,
+      "dock": 0.078703
+    },
+    "stop_while_driving": true,
+    "manual_preemption": true
+  }
+}

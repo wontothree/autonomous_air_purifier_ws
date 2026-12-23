@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A1 · Small House</title>
+  <link rel="stylesheet" href="/viewer.css">
+  <script src="/viewer.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div><p class="context">Gazebo Harmonic <span>·</span> AMCL</p><h1>A1 Small House</h1></div>
+      <div class="indicator" id="connection"><i></i><span>연결 중</span></div>
+    </header>
+
+    <div class="layout">
+      <figure>
+        <div id="scene" class="scene" aria-label="Small House 실시간 상부 화면">
+          <img id="frame" draggable="false" alt="Gazebo에서 렌더링한 Small House 상부 카메라">
+          <div id="placeholder">실시간 카메라 연결 중</div>
+          <div id="robot" class="marker robot" hidden><span>A1</span></div>
+          <div id="goal" class="marker goal" hidden><span>목표</span></div>
+        </div>
+        <figcaption><span>이동할 바닥을 클릭하거나 탭하세요.</span><span id="cursor">좌표 단위 · m</span></figcaption>
+      </figure>
+
+      <aside aria-label="A1 조작">
+        <div class="panel">
+          <h2>로봇 상태</h2>
+          <div id="phase" class="phase">연결 중</div>
+          <dl class="coordinates"><div><dt>X</dt><dd id="robot-x">—</dd></div><div><dt>Y</dt><dd id="robot-y">—</dd></div></dl>
+        </div>
+
+        <div class="panel">
+          <h2>목표 지점</h2>
+          <div id="destination">—</div>
+          <button type="button" id="stop"><span class="stop-icon"></span> 정지</button>
+          <p id="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{
+  "events": [
+    {
+      "sim_s": 0.0,
+      "state": "waiting",
+      "target": null
+    },
+    {
+      "sim_s": 3.41,
+      "state": "navigating",
+      "target": "kitchen"
+    },
+    {
+      "sim_s": 37.01,
+      "state": "settling",
+      "target": "kitchen"
+    },
+    {
+      "sim_s": 38.31,
+      "state": "cleaning",
+      "target": "kitchen"
+    },
+    {
+      "sim_s": 60.015,
+      "state": "waiting",
+      "target": null
+    },
+    {
+      "sim_s": 66.01,
+      "state": "navigating",
+      "target": "bedroom"
+    },
+    {
+      "sim_s": 127.61,
+      "state": "settling",
+      "target": "bedroom"
+    },
+    {
+      "sim_s": 129.01,
+      "state": "cleaning",
+      "target": "bedroom"
+    },
+    {
+      "sim_s": 144.01,
+      "state": "waiting",
+      "target": null
+    },
+    {
+      "sim_s": 144.11,
+      "state": "returning",
+      "target": "dock"
+    },
+    {
+      "sim_s": 177.31,
+      "state": "docking",
+      "target": "dock"
+    },
+    {
+      "sim_s": 178.61,
+      "state": "complete",
+      "target": null
+    }
+  ],
+  "failure": null,
+  "horizon_sim_s": 178.61,
+  "mobile": {
+    "exposure_index_s": {
+      "bedroom": 960.1499999999916,
+      "kitchen": 314.4977357142867
+    },
+    "level": {
+      "bedroom": 0.0,
+      "kitchen": 0.0
+    },
+    "removed_index": {
+      "bedroom": 15.0,
+      "kitchen": 18.00000000000001
+    }
+  },
+  "passed": true,
+  "removal_index_per_s": 1.0,
+  "sources": {
+    "bedroom": {
+      "end": 80.0,
+      "rate": 1.0,
+      "start": 65.0
+    },
+    "kitchen": {
+      "end": 60.0,
+      "rate": 0.3,
+      "start": 0.0
+    }
+  },
+  "stationary": {
+    "exposure_index_s": {
+      "bedroom": 1591.6500000000142,
+      "kitchen": 0.21428571428571425
+    },
+    "level": {
+      "bedroom": 15.0,
+      "kitchen": 0.0
+    },
+    "removed_index": {
+      "bedroom": 0.0,
+      "kitchen": 17.999999999999968
+    }
+  },
+  "stationary_room": "kitchen",
+  "trace": [
+    [
+      38.31,
+      6.910140402784401,
+      -2.4067367643029405
+    ],
+    [
+      38.41,
+      6.910140402784401,
+      -2.4067367643029405
+    ],
+    [
+      129.01,
+      -4.668284227678158,
+      1.9263501047335836
+    ],
+    [
+      129.11,
+      -4.668284227678158,
+      1.9263501047335836
+    ],
+    [
+      178.61,
+      -0.11801561489401274,
+      -0.04141542235687257
+    ]
+  ]
+}
