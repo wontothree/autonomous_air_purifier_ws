@@ -1,0 +1,67 @@
+# A1 Small House. Derived from Nav2 Jazzy defaults (Apache-2.0).
+# The launch file routes drive commands through smoothing and collision monitoring.
+velocity_smoother:
+  ros__parameters:
+    smoothing_frequency: 20.0
+    stamp_smoothed_velocity_with_smoothing_time: false
+    scale_velocities: false
+    feedback: OPEN_LOOP
+    max_velocity:
+    - 0.25
+    - 0.0
+    - 1.0
+    min_velocity:
+    - -0.12
+    - 0.0
+    - -1.0
+    max_accel:
+    - 0.5
+    - 0.0
+    - 1.0
+    max_decel:
+    - -0.5
+    - 0.0
+    - -1.0
+    odom_topic: odom
+    odom_duration: 0.1
+    deadband_velocity:
+    - 0.0
+    - 0.0
+    - 0.0
+    velocity_timeout: 1.0
+    use_sim_time: true
+
+collision_monitor:
+  ros__parameters:
+    base_frame_id: base_link
+    odom_frame_id: odom
+    cmd_vel_in_topic: cmd_vel_smoothed
+    cmd_vel_out_topic: cmd_vel
+    state_topic: collision_monitor_state
+    transform_tolerance: 0.2
+    source_timeout: 1.0
+    base_shift_correction: true
+    stop_pub_timeout: 2.0
+    polygons:
+    - FootprintApproach
+    FootprintApproach:
+      type: polygon
+      action_type: approach
+      footprint_topic: /local_costmap/published_footprint
+      time_before_collision: 1.2
+      simulation_time_step: 0.1
+      min_points: 6
+      visualize: false
+      enabled: true
+    observation_sources:
+    - front
+    - back
+    use_sim_time: true
+    front:
+      type: scan
+      topic: /scan_front
+      enabled: true
+    back:
+      type: scan
+      topic: /scan_back
+      enabled: true

@@ -1,0 +1,17 @@
+{
+    "name": "Namuh X A1 (ROS2 Jazzy)",
+    "dockerComposeFile": "../docker/docker-compose.yaml",
+    "service": "sim",                                     // Service name in docker-compose.yaml          
+    "workspaceFolder": "/root/namuhx_a1_ws",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-iot.vscode-ros"
+            ],
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash"
+            }
+        }
+    },
+    "remoteUser": "root"
+}

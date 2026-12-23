@@ -1,0 +1,9 @@
+build/
+install/
+log/
+
+.vscode
+.DS_store
+__pycache__/
+*.py[cod]
+.pytest_cache/
