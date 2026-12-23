@@ -19,6 +19,7 @@
 2. Click `Dev Containers: Rebuild and Reopen Containers`
 3. Build
 
+
 ```bash
 source /opt/ros/jazzy/setup.bash
 sudo apt-get update
@@ -36,6 +37,7 @@ python3 src/self_drive_sim/small_house/deploy/fetch_house.py --source /path/to/s
 ```bash
 ros2 launch self_drive_sim nav2_launch_small_house.py
 ```
+
 
 ## Optional Small House navigation
 
