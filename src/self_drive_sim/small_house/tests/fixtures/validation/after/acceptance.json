@@ -1,0 +1,300 @@
+{
+  "stop_while_driving": true,
+  "manual_preemption": true,
+  "dock_error_m": 0.043528070133024864,
+  "final_status": {
+    "busy": false,
+    "detail": null,
+    "mobile": {
+      "bedroom": 0.09999999999999432,
+      "kitchen": 0.0
+    },
+    "sim_s": 178.515,
+    "state": "complete",
+    "stationary": {
+      "bedroom": 15.0,
+      "kitchen": 0.0
+    },
+    "target": null
+  },
+  "passed": true,
+  "transitions": [
+    {
+      "state": "idle",
+      "target": null,
+      "sim_s": 0.0
+    },
+    {
+      "state": "waiting",
+      "target": null,
+      "sim_s": 0.055,
+      "truth": [
+        -6.168962624282366e-19,
+        4.2368800017775167e-19
+      ],
+      "linear_mps": 3.3155471409716447e-19,
+      "angular_rad_s": 4.1250721871805646e-18,
+      "fresh": true
+    },
+    {
+      "state": "navigating",
+      "target": "kitchen",
+      "sim_s": 3.355,
+      "truth": [
+        -6.168962624282366e-19,
+        4.2368800017775167e-19
+      ],
+      "linear_mps": 4.723214820158092e-19,
+      "angular_rad_s": 4.765020867533498e-20,
+      "fresh": true
+    },
+    {
+      "state": "stopped",
+      "target": null,
+      "sim_s": 4.555,
+      "truth": [
+        0.061586649893495084,
+        8.242812544670311e-06
+      ],
+      "linear_mps": 0.1039288416215098,
+      "angular_rad_s": -0.0011820774756885798,
+      "fresh": true
+    },
+    {
+      "state": "manual",
+      "target": null,
+      "sim_s": 4.555,
+      "truth": [
+        0.08389088543447247,
+        2.841153625080597e-06
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0,
+      "fresh": true
+    },
+    {
+      "state": "stopped",
+      "target": null,
+      "sim_s": 4.555,
+      "truth": [
+        0.08389088543447247,
+        2.841153625080597e-06
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0,
+      "fresh": true
+    },
+    {
+      "state": "waiting",
+      "target": null,
+      "sim_s": 0.1,
+      "truth": [
+        0.08389088543447247,
+        2.841153625080597e-06
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0,
+      "fresh": true
+    },
+    {
+      "state": "navigating",
+      "target": "kitchen",
+      "sim_s": 3.4,
+      "truth": [
+        0.08389088543447247,
+        2.841153625080597e-06
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0,
+      "fresh": true
+    },
+    {
+      "state": "manual",
+      "target": null,
+      "sim_s": 4.8,
+      "truth": [
+        0.16033620653088085,
+        0.00035140885333372486
+      ],
+      "linear_mps": 0.09521416367868518,
+      "angular_rad_s": 0.002521190682007656,
+      "fresh": true
+    },
+    {
+      "state": "stopped",
+      "target": null,
+      "sim_s": 4.8,
+      "truth": [
+        0.14724765508716023,
+        0.001261010730035739
+      ],
+      "linear_mps": -0.046242138143297584,
+      "angular_rad_s": -0.00700730817173986,
+      "fresh": true
+    },
+    {
+      "state": "waiting",
+      "target": null,
+      "sim_s": 0.015,
+      "truth": [
+        0.1413665573031605,
+        0.0013644656146488306
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0,
+      "fresh": true
+    },
+    {
+      "state": "navigating",
+      "target": "kitchen",
+      "sim_s": 3.415,
+      "truth": [
+        0.1413665573031605,
+        0.0013644656146488306
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0,
+      "fresh": true
+    },
+    {
+      "state": "settling",
+      "target": "kitchen",
+      "sim_s": 36.915,
+      "truth": [
+        6.968890123053836,
+        -2.5472839020694167
+      ],
+      "linear_mps": 0.10088063423503435,
+      "angular_rad_s": -4.735843772021247e-12,
+      "fresh": true
+    },
+    {
+      "state": "cleaning",
+      "target": "kitchen",
+      "sim_s": 38.115,
+      "truth": [
+        6.9836694587575625,
+        -2.558488755810646
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0,
+      "fresh": true
+    },
+    {
+      "state": "waiting",
+      "target": null,
+      "sim_s": 60.015,
+      "truth": [
+        6.9836694587575625,
+        -2.558488755810646
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0,
+      "fresh": true
+    },
+    {
+      "state": "navigating",
+      "target": "bedroom",
+      "sim_s": 66.015,
+      "truth": [
+        6.9836694587575625,
+        -2.558488755810646
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0,
+      "fresh": true
+    },
+    {
+      "state": "settling",
+      "target": "bedroom",
+      "sim_s": 127.715,
+      "truth": [
+        -4.63686776022527,
+        2.067463881784651
+      ],
+      "linear_mps": 0.15572380068228142,
+      "angular_rad_s": 0.030069678508265824,
+      "fresh": true
+    },
+    {
+      "state": "cleaning",
+      "target": "bedroom",
+      "sim_s": 129.015,
+      "truth": [
+        -4.660874408473408,
+        2.0938046118898606
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0,
+      "fresh": true
+    },
+    {
+      "state": "waiting",
+      "target": null,
+      "sim_s": 143.915,
+      "truth": [
+        -4.660874408473408,
+        2.0938046118898606
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0,
+      "fresh": true
+    },
+    {
+      "state": "returning",
+      "target": "dock",
+      "sim_s": 144.015,
+      "truth": [
+        -4.660874408473408,
+        2.0938046118898606
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0,
+      "fresh": true
+    },
+    {
+      "state": "docking",
+      "target": "dock",
+      "sim_s": 177.215,
+      "truth": [
+        -0.07287659900882913,
+        -0.014393217160572331
+      ],
+      "linear_mps": 0.15133672952703847,
+      "angular_rad_s": 0.09444698683288097,
+      "fresh": true
+    },
+    {
+      "state": "complete",
+      "target": null,
+      "sim_s": 178.515,
+      "truth": [
+        -0.04290792529468319,
+        -0.007321395796664572
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0,
+      "fresh": true
+    }
+  ],
+  "contact_messages": 156748,
+  "obstacle_pairs": [],
+  "raw_contact_pairs": [
+    [
+      "FloorB_01_001::aws_robomaker_residential_FloorB_01::link::collision",
+      "a1::wheel_main_left_link::wheel_main_left_link_collision"
+    ],
+    [
+      "FloorB_01_001::aws_robomaker_residential_FloorB_01::link::collision",
+      "a1::wheel_main_right_link::wheel_main_right_link_collision"
+    ],
+    [
+      "FloorB_01_001::aws_robomaker_residential_FloorB_01::link::collision",
+      "a1::wheel_sub_back_link::wheel_sub_back_link_collision"
+    ],
+    [
+      "FloorB_01_001::aws_robomaker_residential_FloorB_01::link::collision",
+      "a1::wheel_sub_front_link::wheel_sub_front_link_collision"
+    ]
+  ]
+}

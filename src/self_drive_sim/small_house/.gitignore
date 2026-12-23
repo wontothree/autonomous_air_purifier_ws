@@ -1,0 +1,5 @@
+/assets/small_house/
+/.build/
+/.venv/
+/dist/
+/runs/

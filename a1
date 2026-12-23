@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Optional shortcut for the installed self_drive_sim Nav2 mode.
+set -eo pipefail
+cd "$(dirname "$0")"
+if (( $# == 0 )); then set -- help; fi
+source /opt/ros/jazzy/setup.bash
+if [[ "${1:-}" == setup || "${1:-}" == build ]]; then
+    colcon build --packages-select namuhx-a1 self_drive_sim --executor sequential
+fi
+if [[ ! -f install/setup.bash ]]; then
+    echo "Run ./a1 setup or build the ROS workspace first." >&2
+    exit 1
+fi
+source install/local_setup.bash
+exec "$(ros2 pkg prefix self_drive_sim)/lib/self_drive_sim/nav2" "$@"

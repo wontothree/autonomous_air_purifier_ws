@@ -1,5 +1,7 @@
 # [Package] self_drive_sim
 
+[Small House에서 Nav2로 주행하기](small_house/README.md) · ROS 2 Jazzy, Gazebo Harmonic 전용 선택 모드
+
     self_drive_sim
     ├── launch/
     │   ├── a1_single.rviz           # Rviz 설정 파일
@@ -7,6 +9,7 @@
     │   ├── debug_launch_map1.py     # 맵 1 키보드 조종 런치
     │   ├── debug_launch_map2.py     # 맵 2 키보드 조종 런치
     │   ├── debug_launch_map3.py     # 맵 3 키보드 조종 런치
+    │   ├── nav2_launch_small_house.py  # 웹 화면에서 목표를 지정하는 Nav2 주행
     │   ├── test_launch_all.py       # test_launch_map 4개를 모두 실행
     │   ├── test_launch_map0.py      # 맵 0 테스트 런치 - 채점 포함
     │   ├── test_launch_map1.py      # 맵 1 테스트 런치
@@ -20,19 +23,25 @@
     ├── resources
     ├── self_drive_sim
     │   ├── agent
+    │   │   ├── nav2/                # 위치 추정, 경로 계획, 주행 제어 및 목표 관리
     │   │   ├── agent.py             # 자율주행 에이전트 관련: 실제 인공지능 구현은 모두 이 디렉토리 내에서 이루어집니다
     │   │   └── interfaces.py        # Observation 등 시뮬레이션-에이전트 간 데이터 교환 포맷 정의
     │   │
     │   ├── simulation               # 시뮬레이션 동작 관련
+    │   │   ├── small_house/         # Gazebo Harmonic 월드와 로봇 준비
     │   │   ├── floor_map.py         # 매핑 정보 및 MapInfo 정의 코드
     │   │   ├── gazebo_env.py        # Gazebo 통신 및 시뮬레이션 핵심 로직 코드
     │   │   └── pollution_manager.py # 공기 오염 시뮬레이션 코드
     │   │
+    │   ├── evaluation/              # 주행 검증
+    │   ├── visualization/           # 웹 대시보드와 상부 카메라
+    │   ├── nav2.py                  # Nav2 실행 진입점
     │   ├── actor_collision.py       # 동적 오브젝트 작동 코드
     │   ├── debug.py                 # 키보드 조종 사이클 실행 코드
     │   ├── test.py                  # 테스트 사이클 실행 코드      *****
     │   └── train.py                 # 훈련 사이클 실행 코드
     │
+    ├── small_house/                  # Nav2 전용 설치, 빌드 및 회귀 테스트
     ├── test
     └── worlds
         ├── map0.json

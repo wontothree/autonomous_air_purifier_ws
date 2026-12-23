@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  color: #eaeef0;
+  background: #121719;
+  --panel: #1b2225;
+  --line: #2e383c;
+  --muted: #a3afb1;
+  --live: #a3e3c1;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1460px; margin: 0 auto; padding: clamp(20px, 4vw, 60px); }
+.masthead { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 27px; }
+.context { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+.context span { padding: 0 .25em; }
+h1 { font-size: clamp(25px, 4vw, 45px); line-height: 1.05; letter-spacing: -.04em; margin: 0; font-weight: 650; }
+.indicator { display: flex; align-items: center; gap: 7px; flex: none; margin-bottom: 3px; color: var(--muted); font-size: 13px; }
+.indicator i { border-radius: 50%; background: #e6b162; width: 8px; height: 8px; }
+.indicator.live { color: var(--live); }
+.indicator.live i { background: var(--live); box-shadow: 0 0 11px #a3e3c146; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 21px; align-items: start; }
+figure { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
+.scene { position: relative; width: 100%; aspect-ratio: 8 / 5; touch-action: manipulation; background: #262e30; }
+.scene.ready { cursor: crosshair; }
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; opacity: 0; }
+.scene.has-frame img { opacity: 1; }
+#placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+.scene.has-frame #placeholder { display: none; }
+figcaption { display: flex; justify-content: space-between; gap: 14px; padding: 12px 14px; color: var(--muted); font-size: 13px; }
+#cursor { font-variant-numeric: tabular-nums; text-align: right; }
+.marker { pointer-events: none; position: absolute; width: 24px; height: 24px; border-radius: 50%; transform: translate(-50%, -50%); }
+.marker.robot { border: 2px solid #beffdb; box-shadow: 0 0 0 1px #14261f; }
+.marker.goal { border: 2px solid #ffd189; background: #ffd18935; box-shadow: 0 0 0 1px #42331c; }
+.marker span { position: absolute; top: 25px; left: 50%; transform: translateX(-50%); border-radius: 4px; padding: 2px 5px; white-space: nowrap; color: #fff; background: #172123eb; font-size: 11px; }
+aside { display: grid; gap: 12px; }
+.panel { border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 15px; }
+h2 { margin: 0 0 11px; color: var(--muted); font-size: 13px; font-weight: 550; }
+.phase { font-weight: 650; font-size: 17px; }
+.coordinates { display: flex; gap: 18px; margin: 12px 0 0; font-variant-numeric: tabular-nums; font-size: 13px; }
+.coordinates div { display: flex; gap: 6px; align-items: baseline; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+#destination { color: #ffd189; font-size: 15px; font-variant-numeric: tabular-nums; }
+button { background: #262f31; color: inherit; border: 1px solid #374447; width: 100%; font: inherit; font-size: 14px; font-weight: 600; border-radius: 7px; padding: 9px 10px; cursor: pointer; }
+button:hover:enabled { background: #364346; }
+button:focus-visible { outline: 2px solid var(--live); outline-offset: 2px; }
+button:disabled { cursor: default; opacity: .45; }
+#stop { color: #ffc3bb; background: #392726; border-color: #67413c; margin-top: 13px; min-height: 44px; }
+#stop:hover:enabled { background: #52302c; }
+.stop-icon { display: inline-block; width: 8px; height: 8px; border-radius: 1px; background: currentColor; margin-right: 4px; }
+#feedback { min-height: 2.6em; margin: 10px 0 0; font-size: 12px; line-height: 1.3; color: var(--muted); }
+#feedback.error { color: #ffc3bb; }
+
+@media (max-width: 780px) {
+  .layout { grid-template-columns: 1fr; gap: 14px; }
+  aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coordinates { flex-wrap: wrap; gap: 4px 12px; }
+}
+
+@media (max-width: 420px) {
+  main { padding: 12px; }
+  .panel { padding: 12px; }
+  .phase, #destination { font-size: 14px; }
+  figcaption { font-size: 12px; flex-wrap: wrap; gap: 4px; }
+  .masthead { align-items: center; }
+  .coordinates { margin-top: 7px; }
+}

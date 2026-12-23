@@ -41,6 +41,11 @@ ros2 launch self_drive_sim test_launch_map3.py
 
 ---
 
+## Optional Small House navigation
+
+[Run A1 with Nav2](src/self_drive_sim/small_house/README.md) on ROS 2 Jazzy and Gazebo Harmonic.
+This mode provides a browser dashboard for setting, replacing and stopping a goal.
+
 ## TO-DO
 
 [] 
