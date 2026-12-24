@@ -14,16 +14,15 @@ services:
       - DISPLAY=novnc:0.0
     networks:
       - ros_net
-
-  novnc:
-    image: theasp/novnc:latest
-    environment:
-      - DISPLAY_WIDTH=1920
-      - DISPLAY_HEIGHT=1080
-    ports:
-      - "8080:8080" # web browser port
-    networks:
-      - ros_net
+  # novnc:
+  #   image: theasp/novnc:latest
+  #   environment:
+  #     - DISPLAY_WIDTH=1920
+  #     - DISPLAY_HEIGHT=1080
+  #   ports:
+  #     - "8080:8080" # web browser port
+  #   networks:
+  #     - ros_net
 
 networks:
   ros_net:
