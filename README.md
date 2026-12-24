@@ -17,27 +17,32 @@
 
 1. Install `Dev Containers` in Vscode Extentions
 2. Click `Dev Containers: Rebuild and Reopen Containers`
-3. Build
+3. Install Dependencies
 
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 sudo apt-get update
 sudo xargs -a src/self_drive_sim/small_house/deploy/apt-packages.txt apt-get install -y
+```
+
+4. Build
+
+```bash
 colcon build
 source install/setup.bash
 ros2 run self_drive_sim nav2 setup
 ```
 
 ```bash
-export A1_HOUSE_DIR="$HOME/.cache/namuhx/small_house"
-python3 src/self_drive_sim/small_house/deploy/fetch_house.py --source /path/to/small_house
-```
-
-```bash
+unset A1_HOUSE_DIR
+source install/setup.bash
 ros2 launch self_drive_sim nav2_launch_small_house.py
 ```
 
+5. Simulation
+
+[http://127.0.0.1:8810/mission](http://127.0.0.1:8810/mission)
 
 ## Optional Small House navigation
 
