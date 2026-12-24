@@ -3,7 +3,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    platform: linux/amd64
     container_name: namuhx-a1-sim
     tty: true
     stdin_open: true
