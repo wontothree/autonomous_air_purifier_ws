@@ -23,7 +23,7 @@
 ```bash
 source /opt/ros/jazzy/setup.bash
 sudo apt-get update
-sudo xargs -a src/self_drive_sim/small_house/deploy/apt-packages.txt apt-get install -y
+sudo xargs -a src/namuhx_a1_gazebo/small_house/deploy/apt-packages.txt apt-get install -y
 ```
 
 4. Build
@@ -31,22 +31,24 @@ sudo xargs -a src/self_drive_sim/small_house/deploy/apt-packages.txt apt-get ins
 ```bash
 colcon build
 source install/setup.bash
-ros2 run self_drive_sim nav2 setup
+ros2 run namuhx_a1_gazebo nav2 setup
 ```
+
+5. Run
 
 ```bash
 unset A1_HOUSE_DIR
 source install/setup.bash
-ros2 launch self_drive_sim nav2_launch_small_house.py
+ros2 launch namuhx_a1_gazebo nav2_launch_small_house.py
 ```
 
-5. Simulation
+6. Simulation
 
 [http://127.0.0.1:8810/mission](http://127.0.0.1:8810/mission)
 
 ## Optional Small House navigation
 
-[Run A1 with Nav2](src/self_drive_sim/small_house/README.md) on ROS 2 Jazzy and Gazebo Harmonic.
+[Run A1 with Nav2](src/namuhx_a1_gazebo/small_house/README.md) on ROS 2 Jazzy and Gazebo Harmonic.
 This mode provides a browser dashboard for setting, replacing and stopping a goal.
 
 ---

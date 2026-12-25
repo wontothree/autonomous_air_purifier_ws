@@ -1,0 +1,178 @@
+{
+  "dock_error_m": 0.08848153483189278,
+  "final_status": {
+    "busy": false,
+    "detail": null,
+    "mobile": {
+      "bedroom": 0.09999999999999432,
+      "kitchen": 0.0
+    },
+    "sim_s": 178.695,
+    "state": "complete",
+    "stationary": {
+      "bedroom": 15.0,
+      "kitchen": 0.0
+    },
+    "target": null
+  },
+  "passed": true,
+  "transitions": [
+    {
+      "state": "idle",
+      "target": null,
+      "sim_s": 0.0
+    },
+    {
+      "state": "waiting",
+      "target": null,
+      "sim_s": 0.095,
+      "truth": [
+        -6.168962624282366e-19,
+        4.2368800017775167e-19
+      ],
+      "linear_mps": 4.527404530138176e-19,
+      "angular_rad_s": 3.3540612233857273e-19
+    },
+    {
+      "state": "navigating",
+      "target": "kitchen",
+      "sim_s": 3.395,
+      "truth": [
+        -6.168962624282366e-19,
+        4.2368800017775167e-19
+      ],
+      "linear_mps": 2.0000181176605475e-19,
+      "angular_rad_s": 6.777939686701852e-19
+    },
+    {
+      "state": "settling",
+      "target": "kitchen",
+      "sim_s": 36.195,
+      "truth": [
+        6.92868346115062,
+        -2.5405063205166245
+      ],
+      "linear_mps": 0.14791915715312243,
+      "angular_rad_s": -0.024754566961368536
+    },
+    {
+      "state": "cleaning",
+      "target": "kitchen",
+      "sim_s": 37.395,
+      "truth": [
+        6.9380453176992924,
+        -2.547825059785157
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0
+    },
+    {
+      "state": "waiting",
+      "target": null,
+      "sim_s": 60.095,
+      "truth": [
+        6.9380453176992924,
+        -2.547825059785157
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0
+    },
+    {
+      "state": "navigating",
+      "target": "bedroom",
+      "sim_s": 66.095,
+      "truth": [
+        6.9380453176992924,
+        -2.547825059785157
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0
+    },
+    {
+      "state": "settling",
+      "target": "bedroom",
+      "sim_s": 127.695,
+      "truth": [
+        -4.6845431168281895,
+        2.0645264250540847
+      ],
+      "linear_mps": 0.16148652136354968,
+      "angular_rad_s": 0.016925588143923007
+    },
+    {
+      "state": "cleaning",
+      "target": "bedroom",
+      "sim_s": 128.995,
+      "truth": [
+        -4.694077890840372,
+        2.0760147411972665
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0
+    },
+    {
+      "state": "waiting",
+      "target": null,
+      "sim_s": 143.895,
+      "truth": [
+        -4.694077890840372,
+        2.0760147411972665
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0
+    },
+    {
+      "state": "returning",
+      "target": "dock",
+      "sim_s": 143.995,
+      "truth": [
+        -4.694077890840372,
+        2.0760147411972665
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0
+    },
+    {
+      "state": "docking",
+      "target": "dock",
+      "sim_s": 177.495,
+      "truth": [
+        -0.10790510457479999,
+        0.012192896626223809
+      ],
+      "linear_mps": 0.1482386642902611,
+      "angular_rad_s": 0.07864887594114857
+    },
+    {
+      "state": "complete",
+      "target": null,
+      "sim_s": 178.695,
+      "truth": [
+        -0.08667009368658746,
+        0.017812267305584877
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0
+    }
+  ],
+  "obstacle_pairs": [],
+  "raw_contact_pairs": [
+    [
+      "FloorB_01_001::aws_robomaker_residential_FloorB_01::link::collision",
+      "a1::wheel_main_left_link::wheel_main_left_link_collision"
+    ],
+    [
+      "FloorB_01_001::aws_robomaker_residential_FloorB_01::link::collision",
+      "a1::wheel_main_right_link::wheel_main_right_link_collision"
+    ],
+    [
+      "FloorB_01_001::aws_robomaker_residential_FloorB_01::link::collision",
+      "a1::wheel_sub_back_link::wheel_sub_back_link_collision"
+    ],
+    [
+      "FloorB_01_001::aws_robomaker_residential_FloorB_01::link::collision",
+      "a1::wheel_sub_front_link::wheel_sub_front_link_collision"
+    ]
+  ],
+  "contact_messages": 129677
+}

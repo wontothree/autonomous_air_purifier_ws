@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A1 Small House · 목표점 주행</title>
+  <link rel="stylesheet" href="/mission-assets/mission.css">
+  <script src="/mission-assets/mission.js" defer></script>
+</head>
+<body>
+  <main class="deck">
+    <header class="masthead">
+      <div class="toolbar">
+        <h1><b>A1</b> Small House</h1>
+        <span class="connection" id="connection" role="status">연결 중</span>
+        <button type="button" id="stop-tracking">정지</button>
+      </div>
+      <p id="stop-feedback" role="alert"></p>
+    </header>
+    <div class="workspace">
+      <section class="panel scene" aria-label="목표점 주행">
+        <div class="readouts">
+          <strong id="phase" role="status">준비 중</strong>
+          <div><span>로봇 XY</span><b id="location">—</b></div>
+          <div><span>목표 XY</span><b id="target">—</b></div>
+        </div>
+        <div class="viewport">
+          <iframe id="viewer" src="/?map=1" title="A1 가정환경 3D 주행 화면" aria-describedby="directions"></iframe>
+          <p id="action-feedback" role="status"></p>
+        </div>
+        <div id="directions">
+          <p>빈 바닥을 <span class="touch">탭하면</span><span class="mouse">클릭하면</span> 이동하고, 다른 곳을 <span class="touch">탭하면</span><span class="mouse">클릭하면</span> 목표가 바뀝니다.</p>
+          <p>드래그로 회전 · <span class="touch">두 손가락으로</span><span class="mouse">휠로</span> 확대 및 축소</p>
+        </div>
+      </section>
+      <section class="panel options" aria-label="주행 시각화">
+        <h2>시각화 <span id="mode-name"></span></h2>
+        <fieldset class="presets" id="presets" aria-label="시각화 모드" disabled>
+          <button type="button" data-preset="normal">기본</button>
+          <button type="button" data-preset="lidar">LiDAR</button>
+          <button type="button" data-preset="amcl">AMCL</button>
+          <button type="button" data-preset="plan" title="전역 비용지도와 A* 경로">경로</button>
+          <button type="button" data-preset="mppi" title="지역 비용지도와 A* 경로, MPPI 궤적">제어</button>
+        </fieldset>
+        <div id="layer-legend" aria-label="표시 항목 색상"></div>
+        <h2>개별 레이어 <small>모든 접속자에게 적용</small></h2>
+        <fieldset class="layers" id="layers" aria-label="개별 레이어" disabled>
+          <label><input type="checkbox" data-layer="lidar">LiDAR<small></small></label>
+          <label><input type="checkbox" data-layer="amcl">AMCL<small></small></label>
+          <label><input type="checkbox" data-layer="costmap">전역 비용지도<small></small></label>
+          <label><input type="checkbox" data-layer="local_costmap">지역 비용지도<small></small></label>
+          <label><input type="checkbox" data-layer="plan">A* 경로<small></small></label>
+          <label><input type="checkbox" data-layer="mppi">MPPI 궤적<small></small></label>
+          <label><input type="checkbox" data-layer="guard">충돌 감시<small></small></label>
+        </fieldset>
+        <p id="layer-feedback" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,136 @@
+{
+  "events": [
+    {
+      "sim_s": 0.0,
+      "state": "waiting",
+      "target": null
+    },
+    {
+      "sim_s": 3.395,
+      "state": "navigating",
+      "target": "kitchen"
+    },
+    {
+      "sim_s": 36.095,
+      "state": "settling",
+      "target": "kitchen"
+    },
+    {
+      "sim_s": 37.395,
+      "state": "cleaning",
+      "target": "kitchen"
+    },
+    {
+      "sim_s": 60.095,
+      "state": "waiting",
+      "target": null
+    },
+    {
+      "sim_s": 66.095,
+      "state": "navigating",
+      "target": "bedroom"
+    },
+    {
+      "sim_s": 127.6,
+      "state": "settling",
+      "target": "bedroom"
+    },
+    {
+      "sim_s": 128.995,
+      "state": "cleaning",
+      "target": "bedroom"
+    },
+    {
+      "sim_s": 143.895,
+      "state": "waiting",
+      "target": null
+    },
+    {
+      "sim_s": 143.995,
+      "state": "returning",
+      "target": "dock"
+    },
+    {
+      "sim_s": 177.395,
+      "state": "docking",
+      "target": "dock"
+    },
+    {
+      "sim_s": 178.695,
+      "state": "complete",
+      "target": null
+    }
+  ],
+  "failure": null,
+  "horizon_sim_s": 178.695,
+  "mobile": {
+    "exposure_index_s": {
+      "bedroom": 963.3999999999892,
+      "kitchen": 299.6541482142853
+    },
+    "level": {
+      "bedroom": 0.09999999999999432,
+      "kitchen": 0.0
+    },
+    "removed_index": {
+      "bedroom": 14.900000000000006,
+      "kitchen": 17.999999999999943
+    }
+  },
+  "passed": true,
+  "removal_index_per_s": 1.0,
+  "sources": {
+    "bedroom": {
+      "end": 80.0,
+      "rate": 1.0,
+      "start": 65.0
+    },
+    "kitchen": {
+      "end": 60.0,
+      "rate": 0.3,
+      "start": 0.0
+    }
+  },
+  "stationary": {
+    "exposure_index_s": {
+      "bedroom": 1592.9250000000116,
+      "kitchen": 0.21428571428571427
+    },
+    "level": {
+      "bedroom": 15.0,
+      "kitchen": 0.0
+    },
+    "removed_index": {
+      "bedroom": 0.0,
+      "kitchen": 17.9999999999999
+    }
+  },
+  "stationary_room": "kitchen",
+  "trace": [
+    [
+      37.395,
+      6.90381383199579,
+      -2.42053635695241
+    ],
+    [
+      37.495,
+      6.90381383199579,
+      -2.42053635695241
+    ],
+    [
+      128.995,
+      -4.658476045239708,
+      1.9119020339599007
+    ],
+    [
+      129.11,
+      -4.658476045239708,
+      1.9119020339599007
+    ],
+    [
+      178.695,
+      -0.1007228222680196,
+      -0.06275378460027492
+    ]
+  ]
+}

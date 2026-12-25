@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# Run helpers from the resource directory. Keep generated files in a writable cache.
+set -eo pipefail
+export A1_RESOURCES="$(cd "$(dirname "$0")" && pwd)"
+export A1_PACKAGE_DIR="${A1_PACKAGE_DIR:-$A1_RESOURCES/../namuhx_a1_gazebo}"
+export A1_STATE_DIR="${A1_STATE_DIR:-$A1_RESOURCES}"
+if [[ -d "$A1_RESOURCES/assets/small_house" ]]; then
+    export A1_HOUSE_DIR="${A1_HOUSE_DIR:-$A1_RESOURCES/assets/small_house}"
+else
+    export A1_HOUSE_DIR="${A1_HOUSE_DIR:-$A1_STATE_DIR/assets/small_house}"
+fi
+PY="$A1_STATE_DIR/.venv/bin/python"
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONNOUSERSITE=1
+export PATH="$PATH:$A1_STATE_DIR/.build/tools/usr/bin:$HOME/.local/bin"
+fail() { printf 'A1: %s\n' "$*" >&2; exit 1; }
+
+action="${1:-help}"
+if (( $# )); then shift; fi
+case "$action" in
+  help|-h|--help)
+    cat <<'HELP'
+A1 Small House · AMCL / Nav2 / Gazebo Harmonic
+  ./a1 setup       Install the locked Python dependencies, build and verify
+  ./a1 build       Build the C++ point-goal node, plugins and tests
+  ./a1 doctor      Check dependencies, asset integrity and native libraries
+  ./a1 test        Run offline tests with no ROS graph
+  ./a1 test-ros    Exercise C++ point navigation on local ROS domain 101
+  ./a1 run         Start the simulation and dashboard on 127.0.0.1:8810
+  ./a1 house       Start the simulation only (add --camera for overhead view)
+  ./a1 status      Check live localization, scans, goal state and Nav2
+  ./a1 viewer      Connect a 3D dashboard to an existing simulation
+  ./a1 camera      Connect the overhead viewer on 127.0.0.1:8811
+  ./a1 bridge      Connect the optional pedestrian API on 127.0.0.1:8812
+  ./a1 acceptance  Test stop, retarget and arrival on a fresh simulation (--output FILE)
+  ./a1 package     Build a portable archive and print its location
+Run './a1 run --help' for rendering, port and simulation options.
+HELP
+    exit 0 ;;
+
+  package|setup|build|doctor|test|test-ros|run|house|viewer|camera|bridge|status|acceptance) ;;
+  *) fail "Unknown command '$action'. Run ./a1 help." ;;
+esac
+
+[[ -z "${CONDA_PREFIX:-}" ]] || fail "Deactivate Conda before running ROS."
+[[ "${ROS_DISTRO:-jazzy}" == jazzy ]] || fail "Open a clean ROS 2 Jazzy shell."
+[[ -r /opt/ros/jazzy/setup.bash ]] || fail "Install ROS 2 Jazzy first. See README.md."
+if [[ -z "${ROS_DISTRO:-}" ]]; then source /opt/ros/jazzy/setup.bash; fi
+export PYTHONPATH="$(dirname "$A1_PACKAGE_DIR"):$A1_RESOURCES${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONSAFEPATH=1
+set -u
+export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-93}"
+if [[ "$action" != run && "$action" != house ]]; then
+    export GZ_PARTITION="${GZ_PARTITION:-a1-small-house-$ROS_DOMAIN_ID}"
+fi
+export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST GZ_IP=127.0.0.1
+
+if [[ "$action" == package ]]; then
+    exec /usr/bin/python3 -m deploy.package
+fi
+
+if [[ "$action" == setup ]]; then
+    mkdir -p "$A1_STATE_DIR"
+    /usr/bin/python3 "$A1_RESOURCES/deploy/fetch_house.py"
+    if [[ ! -x "$PY" ]]; then
+        if /usr/bin/python3 -c 'import ensurepip' 2>/dev/null; then
+            /usr/bin/python3 -m venv "$A1_STATE_DIR/.venv"
+        elif command -v uv >/dev/null; then
+            uv venv --python /usr/bin/python3 "$A1_STATE_DIR/.venv"
+        else
+            fail "Install python3-venv or uv."
+        fi
+    fi
+    "$PY" -c 'import sys; assert sys.prefix != sys.base_prefix and sys.version_info[:2] == (3, 12)' ||
+        fail "Expected a Python 3.12 virtual environment in .venv."
+    if "$PY" -m pip --version >/dev/null 2>&1; then
+        "$PY" -m pip install --require-hashes --only-binary :all: -r "$A1_RESOURCES/requirements.txt"
+    else
+        uv pip install --python "$PY" --require-hashes --only-binary :all: -r "$A1_RESOURCES/requirements.txt"
+    fi
+    bash "$A1_RESOURCES/a1" build
+    bash "$A1_RESOURCES/a1" doctor
+    exec bash "$A1_RESOURCES/a1" test
+fi
+
+if [[ "$action" == build ]]; then
+    cmake -S "$A1_RESOURCES" -B "$A1_STATE_DIR/.build/cmake" -DA1_PACKAGE_DIR="$A1_PACKAGE_DIR" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON \
+        -DPython3_EXECUTABLE=/usr/bin/python3 --log-level=WARNING
+    exec cmake --build "$A1_STATE_DIR/.build/cmake" --parallel 2
+fi
+[[ -x "$PY" ]] || fail "Run ./a1 setup first."
+case "$action" in
+  doctor)
+    for tool in ros2 gz cmake xacro; do command -v "$tool" >/dev/null || fail "Missing $tool"; done
+    versions=$(gz sim --versions)
+    [[ "$versions" =~ (^|[[:space:]])8\. ]] || fail "Gazebo Harmonic required, found $versions."
+    exec "$PY" -m namuhx_a1_gazebo.simulation.small_house.doctor ;;
+  test)
+    ctest --test-dir "$A1_STATE_DIR/.build/cmake" --output-on-failure --no-tests=error
+    exec "$PY" -m unittest discover -s "$A1_RESOURCES/tests" -p 'check_*.py' ;;
+  test-ros) exec "$PY" -m tests.mission_integration ;;
+  run) exec "$PY" -m namuhx_a1_gazebo.simulation.small_house.run --viewer --camera "$@" ;;
+  house) exec "$PY" -m namuhx_a1_gazebo.simulation.small_house.run "$@" ;;
+  status) exec "$PY" -m namuhx_a1_gazebo.evaluation.health "$@" ;;
+  viewer) exec "$PY" -m namuhx_a1_gazebo.visualization.viser_viewer --assets-dir "$A1_STATE_DIR/runs/orbit-$ROS_DOMAIN_ID" "$@" ;;
+  camera) exec "$PY" -m namuhx_a1_gazebo.visualization.viewer "$@" ;;
+  bridge) exec "$PY" -m namuhx_a1_gazebo.visualization.lab_bridge "$@" ;;
+  acceptance) exec "$PY" -m namuhx_a1_gazebo.evaluation.verify_mission "$@" ;;
+esac

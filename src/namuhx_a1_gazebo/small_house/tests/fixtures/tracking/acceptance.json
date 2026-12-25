@@ -1,0 +1,184 @@
+{
+  "passed": true,
+  "before_stop": {
+    "sim_s": 15.5,
+    "fresh": true,
+    "truth": [
+      0.12034613724527454,
+      -2.789469587312583e-05
+    ],
+    "linear_mps": 0.13378533718156504,
+    "angular_rad_s": -0.004745789115172283
+  },
+  "after_stop": {
+    "sim_s": 16.82,
+    "fresh": true,
+    "truth": [
+      0.14670175949471043,
+      -8.317300428605e-05
+    ],
+    "linear_mps": 0.0,
+    "angular_rad_s": 0.0
+  },
+  "stop_while_driving": true,
+  "before_retarget": {
+    "sim_s": 18.6,
+    "fresh": true,
+    "truth": [
+      0.2771937690545212,
+      -0.0009065001696827329
+    ],
+    "linear_mps": 0.14592073855511867,
+    "angular_rad_s": 0.0005690869194864706
+  },
+  "target_error_m": 0.07130760961124866,
+  "manual_preemption": true,
+  "final_status": {
+    "busy": false,
+    "detail": null,
+    "state": "arrived",
+    "target": [
+      1.5,
+      0.6
+    ]
+  },
+  "after_arrival": {
+    "sim_s": 27.805,
+    "fresh": true,
+    "truth": [
+      1.463270289758517,
+      0.5388795977267251
+    ],
+    "linear_mps": 0.0,
+    "angular_rad_s": 0.0
+  },
+  "transitions": [
+    {
+      "busy": false,
+      "detail": null,
+      "state": "idle",
+      "target": null,
+      "sim_s": null,
+      "fresh": false
+    },
+    {
+      "busy": true,
+      "detail": null,
+      "state": "tracking",
+      "target": [
+        2.0,
+        0.0
+      ],
+      "sim_s": 13.8,
+      "fresh": true,
+      "truth": [
+        -6.168962624282366e-19,
+        4.2368800017775167e-19
+      ],
+      "linear_mps": 4.66043781943784e-19,
+      "angular_rad_s": -9.410612810857846e-21
+    },
+    {
+      "busy": false,
+      "detail": null,
+      "state": "stopped",
+      "target": null,
+      "sim_s": 15.6,
+      "fresh": true,
+      "truth": [
+        0.12034613724527454,
+        -2.789469587312583e-05
+      ],
+      "linear_mps": 0.13994427022459094,
+      "angular_rad_s": -0.00552515524223289
+    },
+    {
+      "busy": true,
+      "detail": null,
+      "state": "tracking",
+      "target": [
+        2.75,
+        -0.4
+      ],
+      "sim_s": 16.9,
+      "fresh": true,
+      "truth": [
+        0.14670175949471043,
+        -8.317300428605e-05
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0
+    },
+    {
+      "busy": true,
+      "detail": null,
+      "state": "tracking",
+      "target": [
+        1.5,
+        0.6
+      ],
+      "sim_s": 18.7,
+      "fresh": true,
+      "truth": [
+        0.2771937690545212,
+        -0.0009065001696827329
+      ],
+      "linear_mps": 0.1408056819565362,
+      "angular_rad_s": 0.00021265544713369115
+    },
+    {
+      "busy": true,
+      "detail": null,
+      "state": "settling",
+      "target": [
+        1.5,
+        0.6
+      ],
+      "sim_s": 25.5,
+      "fresh": true,
+      "truth": [
+        1.4356000388016474,
+        0.5191113739607237
+      ],
+      "linear_mps": 0.15133788230348388,
+      "angular_rad_s": 0.011819328318952231
+    },
+    {
+      "busy": false,
+      "detail": null,
+      "state": "arrived",
+      "target": [
+        1.5,
+        0.6
+      ],
+      "sim_s": 26.8,
+      "fresh": true,
+      "truth": [
+        1.463270289758517,
+        0.5388795977267251
+      ],
+      "linear_mps": 0.0,
+      "angular_rad_s": 0.0
+    }
+  ],
+  "contact_messages": 12676,
+  "obstacle_pairs": [],
+  "raw_contact_pairs": [
+    [
+      "FloorB_01_001::aws_robomaker_residential_FloorB_01::link::collision",
+      "a1::wheel_main_left_link::wheel_main_left_link_collision"
+    ],
+    [
+      "FloorB_01_001::aws_robomaker_residential_FloorB_01::link::collision",
+      "a1::wheel_main_right_link::wheel_main_right_link_collision"
+    ],
+    [
+      "FloorB_01_001::aws_robomaker_residential_FloorB_01::link::collision",
+      "a1::wheel_sub_back_link::wheel_sub_back_link_collision"
+    ],
+    [
+      "FloorB_01_001::aws_robomaker_residential_FloorB_01::link::collision",
+      "a1::wheel_sub_front_link::wheel_sub_front_link_collision"
+    ]
+  ]
+}
